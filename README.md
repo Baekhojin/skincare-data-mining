@@ -20,26 +20,36 @@ Sephora 스킨케어 제품 1,253개의 성분 데이터를 기반으로
 - 통계 분석: 95% 신뢰구간, ANOVA, Corrected Paired t-test
 - 추가 분석: Learning Curve, 연관규칙 분석
 
-## 3. 저장소 구성
+## 3. 저장소 구성 및 파일 설명
 
-| 폴더 | 내용 |
-|---|---|
-| data | 연관규칙 분석에 사용한 ARFF 데이터 |
-| association_rules | 연관규칙 분석 코드 및 결과 |
-| result | WEKA 분류 실험 결과 및 제품별 예측확률 |
-| demo | 성분표 읽기 도우미 시연 프로그램 |
+### data/
+- sephora_arff_v9_apriori.zip
+  - 9개 피부 고민별 연관규칙 분석용 입력 데이터
 
-## 4. 주요 파일 설명
+### association_rules/
+- apriori_721_v5.py
+  - 단일 및 복수 성분 연관규칙 분석 코드
+  - Fisher 정확검정 및 BH 보정 수행
+- apriori_721_result_v5.xlsx
+  - 피부 고민별 연관규칙 분석 결과
 
-- exp_A.arff: 구성 A의 WEKA Experimenter 실험 결과 
-  (9개 고민 × 4개 알고리즘 × 10-fold × 10회 반복)
-- *_A_Logistic_pred.csv: 피부 고민별 제품 단위 예측 결과
-- apriori_721_v5.py: 연관규칙 분석을 위한 Python 코드
-- apriori_721_result_v5.xlsx: 연관규칙 분석 결과
-- sephora_arff_v9_apriori.zip: 연관규칙 분석용 입력 데이터
-- 고민별성분제품찾기_시연페이지.html: 시연 프로그램
+### result/
+- exp_A.arff
+  - WEKA Experimenter 원본 분류 실험 결과
+  - 9개 고민 × 4개 알고리즘 × 10-fold × 10회 반복
+  - 총 3,600개 평가 기록
+- *_A_Logistic_pred.csv (9개 파일)
+  - 피부 고민별 Logistic 예측 결과
+  - 제품별 예측확률 및 실제 클래스 정보
+  - 시연 프로그램의 성분 점수 산출에 활용
 
-## 5. 시연 프로그램
+### demo/
+- 고민별성분제품찾기_시연페이지.html
+  - 데이터마이닝 분석 결과를 활용한 시연 프로그램
+  - 제품 데이터와 분석 결과가 내장되어 있으며,
+    다운로드 후 웹 브라우저에서 실행 가능
+
+## 4. 시연 프로그램
 
 WEKA Logistic 분류 실험에서 산출한 예측확률을 
 제품별 성분 점수 및 순위 결정에 활용하였다.
@@ -57,7 +67,7 @@ demo 폴더의 HTML 파일을 다운로드한 뒤 웹 브라우저에서
 성분 점수는 실제 피부 개선 효과가 아닌 판매처의 
 피부 고민 태그와 성분 구성 간의 관계를 나타낸다.
 
-## 6. AI 활용
+## 5. AI 활용
 
 분류 실험은 팀에서 WEKA를 사용하였고, 연관 규칙은 python으로 수행하였다.
 시연 프로그램 구현에는 생성형 AI(Claude)를 활용하였다.
@@ -65,7 +75,7 @@ demo 폴더의 HTML 파일을 다운로드한 뒤 웹 브라우저에서
 시연 프로그램에 표시되는 기존 제품별 예측확률은
 WEKA 실험 결과를 기반으로 한다.
 
-## 7. 데이터 출처 및 라이선스
+## 6. 데이터 출처 및 라이선스
 
 - Dataset: Sephora Products and Skincare Reviews
 - Author: Nady Inky
